@@ -1,7 +1,7 @@
 from uuid import UUID
 
+from authlib.integrations.flask_client import OAuth
 from flask_login import LoginManager
-from flask_okta import OktaManager
 from flask_sqlalchemy import SQLAlchemy
 from flask_verify import TimedToken
 
@@ -14,11 +14,12 @@ login_manager = LoginManager()
 login_manager.login_message = 'Login'
 login_manager.login_view = 'auth.login'
 email_verify = TimedToken()
-okta = OktaManager()
 
 timezone = TimeZone()
 
 smtp = SMTP()
+
+oauth = OAuth()
 
 @login_manager.user_loader
 def user_loader(user_id):
@@ -30,6 +31,10 @@ def init_app(app):
     db.init_app(app)
     email_verify.init_app(app)
     login_manager.init_app(app)
+    oauth.init_app(app)
     smtp.init_app(app)
     timezone.init_app(app)
-    okta.init_app(app)
+
+    oauth_registry = app.config.get('OAUTH_REGISTRY', [])
+    for registry_kwargs in oauth_registry:
+        oauth.register(**registry_kwargs)

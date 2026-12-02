@@ -1,11 +1,12 @@
 alembic
 argon2-cffi
+authlib
 blinker
 flask
 flask-login
 flask-sqlalchemy
 flask-wtf
-git+https://github.com/hitbox/flask-okta.git
+#git+https://github.com/hitbox/flask-okta.git
 humanize
 marshmallow
 openpyxl
